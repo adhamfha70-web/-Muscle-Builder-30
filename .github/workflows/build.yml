@@ -20,10 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android
-        uses: android-actions/setup-android@v3      
+            - name: Setup Android
+        uses: android-actions/setup-android@v3
         with:
-        packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Extract project
         run: unzip -q MuscleBuilder30_Android_Project.zip -d extracted
